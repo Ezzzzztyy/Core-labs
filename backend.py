@@ -8,6 +8,7 @@ import uvicorn
 import time
 from typing import List
 import threading
+import os
 
 app = FastAPI()
 
@@ -19,7 +20,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-TOKEN = "MTUzNDkwNzUwNzcwMzgwODE3MA.GtU6QH.Jl-S6rUBpJ1WYxPE_qA8bCktbN3qVa0i_Vlm64"
+TOKEN = os.getenv('DISCORD_TOKEN', '')
 
 intents = discord.Intents.all()
 bot = commands.Bot(command_prefix="!", intents=intents)
