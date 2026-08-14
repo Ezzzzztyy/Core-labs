@@ -1,0 +1,18 @@
+// ===== АВТООПРЕДЕЛЕНИЕ API URL =====
+function getApiUrl() {
+    // Если локально
+    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        return 'http://localhost:8000';
+    }
+    
+    // Если на Vercel preview
+    if (window.location.hostname.includes('vercel.app')) {
+        return 'https://core-labs-api.onrender.com';
+    }
+    
+    // Продакшн
+    return 'https://core-labs-api.onrender.com';
+}
+
+const API_URL = getApiUrl();
+console.log('🌐 API URL:', API_URL);
